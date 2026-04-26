@@ -1,0 +1,1000 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Services - Google Workspace</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #4285f4;
+            --primary-dark: #3367d6;
+            --secondary: #34a853;
+            --accent: #ea4335;
+            --warning: #fbbc04;
+            --dark: #1a1a2e;
+            --dark-secondary: #16213e;
+            --card-bg: #0f3460;
+            --text: #ffffff;
+            --text-muted: #a0aec0;
+            --gradient-gmail: linear-gradient(135deg, #4285f4 0%, #34a853 100%);
+            --gradient-docs: linear-gradient(135deg, #4285f4 0%, #0f9d58 100%);
+            --gradient-sheets: linear-gradient(135deg, #0f9d58 0%, #fbbc04 100%);
+            --gradient-calendar: linear-gradient(135deg, #4285f4 0%, #ea4335 100%);
+            --gradient-drive: linear-gradient(135deg, #4285f4 0%, #34a853 0%, #fbbc04 100%);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--dark);
+            color: var(--text);
+            min-height: 100vh;
+        }
+
+        /* Background Animation */
+        .bg-animation {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        .bg-animation::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: 
+                radial-gradient(circle at 20% 80%, rgba(66, 133, 244, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(52, 168, 83, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 40% 40%, rgba(251, 188, 4, 0.1) 0%, transparent 40%);
+            animation: bgMove 20s ease-in-out infinite;
+        }
+
+        @keyframes bgMove {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            50% { transform: translate(-5%, -5%) rotate(5deg); }
+        }
+
+        /* Navigation */
+        nav {
+            background: rgba(15, 52, 96, 0.95);
+            -webkit-backdrop-filter: blur(20px);
+            backdrop-filter: blur(20px);
+            padding: 1rem 2rem;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .nav-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-size: 1.25rem;
+            font-weight: 700;
+        }
+
+        .nav-logo-icon {
+            width: 36px;
+            height: 36px;
+            background: var(--gradient-gmail);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .nav-link {
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            text-decoration: none;
+            color: var(--text-muted);
+            font-weight: 500;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .nav-link:hover, .nav-link.active {
+            background: rgba(255, 255, 255, 0.1);
+            color: var(--text);
+        }
+
+        .status-badge {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem 1rem;
+            background: rgba(52, 168, 83, 0.2);
+            border: 1px solid rgba(52, 168, 83, 0.3);
+            border-radius: 20px;
+            font-size: 0.85rem;
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            background: #34a853;
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        /* Main Content */
+        main {
+            padding-top: 100px;
+            max-width: 1000px;
+            margin: 0 auto;
+            padding-left: 2rem;
+            padding-right: 2rem;
+            padding-bottom: 3rem;
+        }
+
+        /* Page Header */
+        .page-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .page-header h1 {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.75rem;
+        }
+
+        .page-header h1 i {
+            background: var(--gradient-gmail);
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .page-header p {
+            color: var(--text-muted);
+            font-size: 1rem;
+        }
+
+        /* Service Tabs */
+        .service-tabs {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .service-tab {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            padding: 1rem 1.5rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-weight: 500;
+            color: var(--text-muted);
+        }
+
+        .service-tab:hover {
+            background: rgba(255, 255, 255, 0.1);
+            color: var(--text);
+        }
+
+        .service-tab.active {
+            background: var(--card-bg);
+            border-color: var(--primary);
+            color: var(--text);
+        }
+
+        .service-tab i {
+            font-size: 1.25rem;
+        }
+
+        /* Form Sections */
+        .form-section {
+            display: none;
+            background: var(--card-bg);
+            border-radius: 20px;
+            padding: 2rem;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            animation: fadeIn 0.3s ease;
+        }
+
+        .form-section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .form-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .form-title i {
+            font-size: 1.5rem;
+        }
+
+        .form-title.gmail i { color: #4285f4; }
+        .form-title.docs i { color: #0f9d58; }
+        .form-title.sheets i { color: #0f9d58; }
+        .form-title.calendar i { color: #4285f4; }
+        .form-title.drive i { color: #4285f4; }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+        }
+
+        @media (max-width: 768px) {
+            .form-grid { grid-template-columns: 1fr; }
+        }
+
+        .form-group {
+            margin-bottom: 1rem;
+        }
+
+        .form-group.full-width {
+            grid-column: 1 / -1;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        .form-input {
+            width: 100%;
+            background: rgba(255, 255, 255, 0.05);
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            padding: 0.875rem 1rem;
+            font-size: 1rem;
+            color: var(--text);
+            font-family: inherit;
+            transition: all 0.3s ease;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        .form-input::placeholder {
+            color: var(--text-muted);
+        }
+
+        textarea.form-input {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        .btn {
+            background: var(--gradient-gmail);
+            border: none;
+            border-radius: 12px;
+            padding: 1rem 2rem;
+            font-size: 1rem;
+            font-weight: 600;
+            color: white;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-top: 1rem;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(66, 133, 244, 0.4);
+        }
+
+        .btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        /* Loading */
+        .loading {
+            display: none;
+            align-items: center;
+            justify-content: center;
+            gap: 0.75rem;
+            padding: 1rem;
+            color: var(--text-muted);
+            margin-top: 1rem;
+        }
+
+        .loading.active { display: flex; }
+
+        .spinner {
+            width: 20px;
+            height: 20px;
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            border-top-color: var(--primary);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin { to { transform: rotate(360deg); } }
+
+        /* Results */
+        .results-container {
+            margin-top: 1.5rem;
+            display: none;
+        }
+
+        .results-container.active { display: block; }
+
+        .result-card {
+            background: rgba(15, 52, 96, 0.8);
+            border-radius: 15px;
+            padding: 1.5rem;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            animation: slideUp 0.5s ease;
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .result-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .result-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+        }
+
+        .result-icon.success {
+            background: rgba(52, 168, 83, 0.2);
+            color: #34a853;
+        }
+
+        .result-icon.error {
+            background: rgba(234, 67, 53, 0.2);
+            color: #ea4335;
+        }
+
+        .result-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+
+        .result-body {
+            color: var(--text-muted);
+            line-height: 1.6;
+        }
+
+        .result-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-top: 1rem;
+            padding: 0.75rem 1.5rem;
+            background: var(--primary);
+            border-radius: 10px;
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .result-link:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+        }
+
+        /* Events List */
+        .events-section {
+            margin-top: 2rem;
+            display: none;
+        }
+
+        .events-section.active { display: block; }
+
+        .events-list {
+            display: grid;
+            gap: 1rem;
+        }
+
+        .event-item {
+            background: var(--card-bg);
+            border-radius: 15px;
+            padding: 1.25rem;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .event-item:hover {
+            border-color: rgba(255, 255, 255, 0.2);
+            transform: translateX(5px);
+        }
+
+        .event-date {
+            background: var(--primary);
+            border-radius: 10px;
+            padding: 0.75rem;
+            text-align: center;
+            min-width: 60px;
+        }
+
+        .event-date .day {
+            font-size: 1.5rem;
+            font-weight: 700;
+            line-height: 1;
+        }
+
+        .event-date .month {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            color: var(--text-muted);
+        }
+
+        .event-details h4 {
+            font-size: 1rem;
+            font-weight: 600;
+            margin-bottom: 0.25rem;
+        }
+
+        .event-details p {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        /* Toast Notifications */
+        .toast-container {
+            position: fixed;
+            top: 100px;
+            right: 2rem;
+            z-index: 2000;
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .toast {
+            background: var(--card-bg);
+            border-radius: 10px;
+            padding: 1rem 1.5rem;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            animation: slideIn 0.3s ease;
+            max-width: 350px;
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateX(100px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        .toast.success { border-left: 4px solid #34a853; }
+        .toast.error { border-left: 4px solid #ea4335; }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-content { flex-direction: column; gap: 1rem; }
+            .nav-links { flex-wrap: wrap; justify-content: center; }
+            .service-tabs { justify-content: center; }
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-animation"></div>
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-content">
+            <div class="nav-logo">
+                <div class="nav-logo-icon">
+                    <i class="fab fa-google"></i>
+                </div>
+                <span>Workspace</span>
+            </div>
+            <div class="nav-links">
+                <a href="index.html" class="nav-link"><i class="fas fa-home"></i> Dashboard</a>
+                <a href="generator.html" class="nav-link"><i class="fas fa-file-code"></i> Generator</a>
+                <a href="services.html" class="nav-link active"><i class="fas fa-th"></i> Services</a>
+            </div>
+            <div class="status-badge">
+                <span class="status-dot"></span>
+                <span>API Connected</span>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+        <div class="page-header">
+            <h1><i class="fas fa-th"></i> Google Workspace Services</h1>
+            <p>Send emails, create documents, spreadsheets, events, and upload files</p>
+        </div>
+
+        <!-- Service Tabs -->
+        <div class="service-tabs">
+            <button class="service-tab active" data-service="email">
+                <i class="fas fa-envelope"></i> Gmail
+            </button>
+            <button class="service-tab" data-service="doc">
+                <i class="fas fa-file-alt"></i> Docs
+            </button>
+            <button class="service-tab" data-service="sheet">
+                <i class="fas fa-table"></i> Sheets
+            </button>
+            <button class="service-tab" data-service="event">
+                <i class="fas fa-calendar-alt"></i> Calendar
+            </button>
+            <button class="service-tab" data-service="drive">
+                <i class="fas fa-cloud"></i> Drive
+            </button>
+        </div>
+
+        <!-- Email Form -->
+        <section class="form-section active" id="emailForm">
+            <h3 class="form-title gmail">
+                <i class="fas fa-envelope"></i>
+                Send Email
+            </h3>
+            <div class="form-grid">
+                <div class="form-group">
+                    <label>To (Email) *</label>
+                    <input type="email" class="form-input" id="emailTo" placeholder="recipient@example.com">
+                </div>
+                <div class="form-group">
+                    <label>Subject *</label>
+                    <input type="text" class="form-input" id="emailSubject" placeholder="Email subject">
+                </div>
+            </div>
+            <div class="form-group">
+                <label>Message</label>
+                <textarea class="form-input" id="emailBody" placeholder="Your message..."></textarea>
+            </div>
+            <button class="btn" onclick="sendEmail()">
+                <i class="fas fa-paper-plane"></i> Send Email
+            </button>
+            <div class="loading" id="emailLoading">
+                <div class="spinner"></div>
+                <span>Sending email...</span>
+            </div>
+            <div class="results-container" id="emailResults"></div>
+        </section>
+
+        <!-- Document Form -->
+        <section class="form-section" id="docForm">
+            <h3 class="form-title docs">
+                <i class="fas fa-file-alt"></i>
+                Create Document
+            </h3>
+            <div class="form-group">
+                <label>Document Title *</label>
+                <input type="text" class="form-input" id="docTitle" placeholder="Enter document title">
+            </div>
+            <div class="form-group">
+                <label>Content</label>
+                <textarea class="form-input" id="docContent" placeholder="Document content..." style="min-height: 200px;"></textarea>
+            </div>
+            <button class="btn" onclick="createDoc()">
+                <i class="fas fa-plus"></i> Create Document
+            </button>
+            <div class="loading" id="docLoading">
+                <div class="spinner"></div>
+                <span>Creating document...</span>
+            </div>
+            <div class="results-container" id="docResults"></div>
+        </section>
+
+        <!-- Sheet Form -->
+        <section class="form-section" id="sheetForm">
+            <h3 class="form-title sheets">
+                <i class="fas fa-table"></i>
+                Create Spreadsheet
+            </h3>
+            <div class="form-group">
+                <label>Spreadsheet Title *</label>
+                <input type="text" class="form-input" id="sheetTitle" placeholder="Enter spreadsheet title">
+            </div>
+            <button class="btn" onclick="createSheet()">
+                <i class="fas fa-plus"></i> Create Spreadsheet
+            </button>
+            <div class="loading" id="sheetLoading">
+                <div class="spinner"></div>
+                <span>Creating spreadsheet...</span>
+            </div>
+            <div class="results-container" id="sheetResults"></div>
+        </section>
+
+        <!-- Calendar Event Form -->
+        <section class="form-section" id="eventForm">
+            <h3 class="form-title calendar">
+                <i class="fas fa-calendar-alt"></i>
+                Create Event
+            </h3>
+            <div class="form-grid">
+                <div class="form-group">
+                    <label>Event Title *</label>
+                    <input type="text" class="form-input" id="eventTitle" placeholder="Meeting title">
+                </div>
+                <div class="form-group">
+                    <label>Location</label>
+                    <input type="text" class="form-input" id="eventLocation" placeholder="Conference room or virtual">
+                </div>
+                <div class="form-group">
+                    <label>Start Time *</label>
+                    <input type="datetime-local" class="form-input" id="eventStart">
+                </div>
+                <div class="form-group">
+                    <label>End Time *</label>
+                    <input type="datetime-local" class="form-input" id="eventEnd">
+                </div>
+            </div>
+            <div class="form-group">
+                <label>Description</label>
+                <textarea class="form-input" id="eventDescription" placeholder="Event description..."></textarea>
+            </div>
+            <button class="btn" onclick="createEvent()">
+                <i class="fas fa-plus"></i> Create Event
+            </button>
+            <button class="btn" onclick="loadEvents()" style="background: var(--gradient-docs);">
+                <i class="fas fa-list"></i> View Events
+            </button>
+            <div class="loading" id="eventLoading">
+                <div class="spinner"></div>
+                <span>Creating event...</span>
+            </div>
+            <div class="results-container" id="eventResults"></div>
+            <div class="events-section" id="eventsSection">
+                <h4 style="margin-bottom: 1rem;"><i class="fas fa-calendar"></i> Upcoming Events</h4>
+                <div class="events-list" id="eventsList"></div>
+            </div>
+        </section>
+
+        <!-- Drive Form -->
+        <section class="form-section" id="driveForm">
+            <h3 class="form-title drive">
+                <i class="fas fa-cloud"></i>
+                Upload to Drive
+            </h3>
+            <div class="form-group">
+                <label>File Name *</label>
+                <input type="text" class="form-input" id="driveFileName" placeholder="File name">
+            </div>
+            <div class="form-group">
+                <label>File Path (on your computer) *</label>
+                <input type="text" class="form-input" id="driveFilePath" placeholder="C:\path\to\file.pdf">
+            </div>
+            <button class="btn" onclick="uploadFile()">
+                <i class="fas fa-cloud-upload-alt"></i> Upload File
+            </button>
+            <div class="loading" id="driveLoading">
+                <div class="spinner"></div>
+                <span>Uploading file...</span>
+            </div>
+            <div class="results-container" id="driveResults"></div>
+        </section>
+    </main>
+
+    <script>
+        const API_BASE = '/api';
+
+        // Toast
+        function showToast(message, type = 'success') {
+            const container = document.getElementById('toastContainer');
+            const toast = document.createElement('div');
+            toast.className = `toast ${type}`;
+            toast.innerHTML = `<i class="fas fa-${type === 'success' ? 'check-circle' : 'exclamation-circle'}"></i><span>${message}</span>`;
+            container.appendChild(toast);
+            setTimeout(() => toast.remove(), 5000);
+        }
+
+        // Service Tabs
+        document.querySelectorAll('.service-tab').forEach(tab => {
+            tab.addEventListener('click', () => {
+                // Update tabs
+                document.querySelectorAll('.service-tab').forEach(t => t.classList.remove('active'));
+                tab.classList.add('active');
+
+                // Show form
+                const service = tab.dataset.service;
+                document.querySelectorAll('.form-section').forEach(f => f.classList.remove('active'));
+                document.getElementById(service + 'Form').classList.add('active');
+            });
+        });
+
+        // Set default datetime values
+        const now = new Date();
+        const oneHourLater = new Date(now.getTime() + 60 * 60 * 1000);
+        document.getElementById('eventStart').value = now.toISOString().slice(0, 16);
+        document.getElementById('eventEnd').value = oneHourLater.toISOString().slice(0, 16);
+
+        // Show Result
+        function showResult(containerId, result) {
+            const container = document.getElementById(containerId);
+            container.classList.add('active');
+            
+            if (result.status === 'success') {
+                container.innerHTML = `
+                    <div class="result-card">
+                        <div class="result-header">
+                            <div class="result-icon success">
+                                <i class="fas fa-check"></i>
+                            </div>
+                            <div class="result-title">Success!</div>
+                        </div>
+                        <div class="result-body">${result.message || 'Operation completed successfully'}</div>
+                        ${result.web_link ? `<a href="${result.web_link}" target="_blank" class="result-link"><i class="fas fa-external-link-alt"></i> Open in Google</a>` : ''}
+                    </div>
+                `;
+            } else {
+                container.innerHTML = `
+                    <div class="result-card">
+                        <div class="result-header">
+                            <div class="result-icon error">
+                                <i class="fas fa-times"></i>
+                            </div>
+                            <div class="result-title">Error</div>
+                        </div>
+                        <div class="result-body">${result.message || 'An error occurred'}</div>
+                    </div>
+                `;
+            }
+            container.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Send Email
+        async function sendEmail() {
+            const to = document.getElementById('emailTo').value;
+            const subject = document.getElementById('emailSubject').value;
+            const body = document.getElementById('emailBody').value;
+
+            if (!to || !subject) {
+                showToast('Please fill in required fields', 'error');
+                return;
+            }
+
+            document.getElementById('emailLoading').classList.add('active');
+
+            try {
+                const response = await fetch(`${API_BASE}/send-email`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ to, subject, body })
+                });
+
+                const result = await response.json();
+                showResult('emailResults', result);
+                showToast('Email sent successfully!', 'success');
+            } catch (error) {
+                showResult('emailResults', { status: 'error', message: error.message });
+                showToast('Failed to send email', 'error');
+            } finally {
+                document.getElementById('emailLoading').classList.remove('active');
+            }
+        }
+
+        // Create Document
+        async function createDoc() {
+            const title = document.getElementById('docTitle').value;
+            const content = document.getElementById('docContent').value;
+
+            if (!title) {
+                showToast('Please enter a document title', 'error');
+                return;
+            }
+
+            document.getElementById('docLoading').classList.add('active');
+
+            try {
+                const response = await fetch(`${API_BASE}/create-doc`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ title, content })
+                });
+
+                const result = await response.json();
+                showResult('docResults', result);
+                showToast('Document created successfully!', 'success');
+            } catch (error) {
+                showResult('docResults', { status: 'error', message: error.message });
+                showToast('Failed to create document', 'error');
+            } finally {
+                document.getElementById('docLoading').classList.remove('active');
+            }
+        }
+
+        // Create Sheet
+        async function createSheet() {
+            const title = document.getElementById('sheetTitle').value;
+
+            if (!title) {
+                showToast('Please enter a spreadsheet title', 'error');
+                return;
+            }
+
+            document.getElementById('sheetLoading').classList.add('active');
+
+            try {
+                const response = await fetch(`${API_BASE}/create-sheet`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ title })
+                });
+
+                const result = await response.json();
+                showResult('sheetResults', result);
+                showToast('Spreadsheet created successfully!', 'success');
+            } catch (error) {
+                showResult('sheetResults', { status: 'error', message: error.message });
+                showToast('Failed to create spreadsheet', 'error');
+            } finally {
+                document.getElementById('sheetLoading').classList.remove('active');
+            }
+        }
+
+        // Create Event
+        async function createEvent() {
+            const title = document.getElementById('eventTitle').value;
+            const location = document.getElementById('eventLocation').value;
+            const start_time = document.getElementById('eventStart').value;
+            const end_time = document.getElementById('eventEnd').value;
+            const description = document.getElementById('eventDescription').value;
+
+            if (!title || !start_time || !end_time) {
+                showToast('Please fill in required fields', 'error');
+                return;
+            }
+
+            document.getElementById('eventLoading').classList.add('active');
+
+            try {
+                const response = await fetch(`${API_BASE}/create-event`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ title, location, start_time, end_time, description })
+                });
+
+                const result = await response.json();
+                showResult('eventResults', result);
+                showToast('Event created successfully!', 'success');
+            } catch (error) {
+                showResult('eventResults', { status: 'error', message: error.message });
+                showToast('Failed to create event', 'error');
+            } finally {
+                document.getElementById('eventLoading').classList.remove('active');
+            }
+        }
+
+        // Load Events
+        async function loadEvents() {
+            const section = document.getElementById('eventsSection');
+            const list = document.getElementById('eventsList');
+            section.classList.add('active');
+
+            list.innerHTML = '<div class="loading active"><div class="spinner"></div><span>Loading events...</span></div>';
+
+            try {
+                const response = await fetch(`${API_BASE}/list-events?max_results=10`);
+                const events = await response.json();
+
+                if (!events || events.length === 0) {
+                    list.innerHTML = '<p style="color: var(--text-muted);">No upcoming events found.</p>';
+                    return;
+                }
+
+                list.innerHTML = events.map(event => {
+                    const start = new Date(event.start || event.start_time);
+                    const day = start.getDate();
+                    const month = start.toLocaleString('default', { month: 'short' });
+                    
+                    return `
+                        <div class="event-item">
+                            <div class="event-date">
+                                <div class="day">${day}</div>
+                                <div class="month">${month}</div>
+                            </div>
+                            <div class="event-details">
+                                <h4>${event.summary || 'Untitled Event'}</h4>
+                                <p>${start.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })} ${event.location ? '- ' + event.location : ''}</p>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+            } catch (error) {
+                list.innerHTML = '<p style="color: #ea4335;">Failed to load events: ' + error.message + '</p>';
+            }
+        }
+
+        // Upload File
+        async function uploadFile() {
+            const file_name = document.getElementById('driveFileName').value;
+            const file_path = document.getElementById('driveFilePath').value;
+
+            if (!file_name || !file_path) {
+                showToast('Please fill in all fields', 'error');
+                return;
+            }
+
+            document.getElementById('driveLoading').classList.add('active');
+
+            try {
+                const response = await fetch(API_BASE + '/upload-file', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ file_name: file_name, file_path: file_path })
+                });
+
+                const result = await response.json();
+                showResult('driveResults', result);
+                showToast('File uploaded successfully!', 'success');
+            } catch (error) {
+                showResult('driveResults', { status: 'error', message: error.message });
+                showToast('Failed to upload file', 'error');
+            } finally {
+                document.getElementById('driveLoading').classList.remove('active');
+            }
+        }
+    </script>
+</body>
+</html>

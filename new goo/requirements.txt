@@ -1,0 +1,20 @@
+# Google Workspace API Libraries
+google-api-python-client>=2.100.0
+google-auth-httplib2>=0.1.0
+google-auth-oauthlib>=0.5.0
+
+# Web Framework
+flask>=2.3.0
+flask-cors>=4.0.0
+
+# Required for email (Gmail)
+email>=4.0.0
+
+# Optional: For better JSON handling
+ujson>=5.8.0
+
+# OpenAI for AI-powered content generation
+openai>=1.0.0
+
+# For loading .env files
+python-dotenv>=1.0.0

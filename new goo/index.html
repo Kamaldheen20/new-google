@@ -1,0 +1,924 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Google Workspace Dashboard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #4285f4;
+            --primary-dark: #3367d6;
+            --secondary: #34a853;
+            --accent: #ea4335;
+            --warning: #fbbc04;
+            --dark: #1a1a2e;
+            --dark-secondary: #16213e;
+            --card-bg: #0f3460;
+            --text: #ffffff;
+            --text-muted: #a0aec0;
+            --gradient-1: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --gradient-2: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            --gradient-gmail: linear-gradient(135deg, #4285f4 0%, #34a853 100%);
+            --gradient-docs: linear-gradient(135deg, #4285f4 0%, #0f9d58 100%);
+            --gradient-sheets: linear-gradient(135deg, #0f9d58 0%, #fbbc04 100%);
+            --gradient-calendar: linear-gradient(135deg, #4285f4 0%, #ea4335 100%);
+            --gradient-drive: linear-gradient(135deg, #4285f4 0%, #34a853 0%, #fbbc04 100%);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--dark);
+            color: var(--text);
+            min-height: 100vh;
+        }
+
+        /* Background Animation */
+        .bg-animation {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        .bg-animation::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: 
+                radial-gradient(circle at 20% 80%, rgba(66, 133, 244, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(52, 168, 83, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 40% 40%, rgba(251, 188, 4, 0.1) 0%, transparent 40%);
+            animation: bgMove 20s ease-in-out infinite;
+        }
+
+        @keyframes bgMove {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            50% { transform: translate(-5%, -5%) rotate(5deg); }
+        }
+
+        /* Navigation */
+        nav {
+            background: rgba(15, 52, 96, 0.95);
+            backdrop-filter: blur(20px);
+            padding: 1rem 2rem;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .nav-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-size: 1.25rem;
+            font-weight: 700;
+        }
+
+        .nav-logo-icon {
+            width: 36px;
+            height: 36px;
+            background: var(--gradient-gmail);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .nav-link {
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            text-decoration: none;
+            color: var(--text-muted);
+            font-weight: 500;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .nav-link:hover, .nav-link.active {
+            background: rgba(255, 255, 255, 0.1);
+            color: var(--text);
+        }
+
+        .status-badge {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem 1rem;
+            background: rgba(52, 168, 83, 0.2);
+            border: 1px solid rgba(52, 168, 83, 0.3);
+            border-radius: 20px;
+            font-size: 0.85rem;
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            background: #34a853;
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        /* Main Content */
+        main {
+            padding-top: 100px;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding-left: 2rem;
+            padding-right: 2rem;
+            padding-bottom: 3rem;
+        }
+
+        /* Stats Grid */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+        
+        .stat-card {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 1.25rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .stat-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+        }
+        
+        .stat-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+            color: white;
+        }
+        
+        .stat-info { flex: 1; }
+        
+        .stat-value {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--text);
+        }
+        
+        .stat-label {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        /* Section Title */
+        .section-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .section-title i {
+            background: var(--gradient-1);
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* AI Assistant Section */
+        .ai-section {
+            background: var(--card-bg);
+            border-radius: 20px;
+            padding: 2rem;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            margin-bottom: 2rem;
+        }
+
+        .ai-input-wrapper {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .ai-icon {
+            width: 50px;
+            height: 50px;
+            background: var(--gradient-1);
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            flex-shrink: 0;
+        }
+
+        .ai-input {
+            flex: 1;
+            background: rgba(255, 255, 255, 0.05);
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            padding: 1rem 1.5rem;
+            font-size: 1rem;
+            color: var(--text);
+            font-family: inherit;
+            transition: all 0.3s ease;
+        }
+
+        .ai-input:focus {
+            outline: none;
+            border-color: var(--primary);
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        .ai-input::placeholder {
+            color: var(--text-muted);
+        }
+
+        .ai-submit {
+            background: var(--gradient-1);
+            border: none;
+            border-radius: 15px;
+            padding: 1rem 2rem;
+            font-size: 1rem;
+            font-weight: 600;
+            color: white;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .ai-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
+        }
+
+        .ai-submit:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .quick-actions {
+            display: flex;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+            margin-top: 1rem;
+        }
+
+        .quick-action-btn {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            padding: 0.5rem 1rem;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .quick-action-btn:hover {
+            background: rgba(255, 255, 255, 0.15);
+            color: var(--text);
+            border-color: rgba(255, 255, 255, 0.2);
+        }
+
+        /* Loading */
+        .loading {
+            display: none;
+            align-items: center;
+            justify-content: center;
+            gap: 0.75rem;
+            padding: 1rem;
+            color: var(--text-muted);
+            margin-top: 1rem;
+        }
+
+        .loading.active { display: flex; }
+
+        .spinner {
+            width: 20px;
+            height: 20px;
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            border-top-color: var(--primary);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin { to { transform: rotate(360deg); } }
+
+        /* Results */
+        .results-container {
+            margin-top: 1.5rem;
+            display: none;
+        }
+
+        .results-container.active { display: block; }
+
+        .result-card {
+            background: rgba(15, 52, 96, 0.8);
+            border-radius: 15px;
+            padding: 1.5rem;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            animation: slideUp 0.5s ease;
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .result-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .result-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+        }
+
+        .result-icon.success {
+            background: rgba(52, 168, 83, 0.2);
+            color: #34a853;
+        }
+
+        .result-icon.error {
+            background: rgba(234, 67, 53, 0.2);
+            color: #ea4335;
+        }
+
+        .result-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+
+        .result-body {
+            color: var(--text-muted);
+            line-height: 1.6;
+        }
+
+        .result-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-top: 1rem;
+            padding: 0.75rem 1.5rem;
+            background: var(--primary);
+            border-radius: 10px;
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .result-link:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+        }
+
+        /* Activity List */
+        .activity-container {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 1.5rem;
+        }
+        
+        .activity-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .activity-header h3 {
+            font-size: 1.1rem;
+            color: var(--text);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .activity-list {
+            max-height: 400px;
+            overflow-y: auto;
+        }
+        
+        .activity-list::-webkit-scrollbar { width: 6px; }
+        .activity-list::-webkit-scrollbar-track { background: rgba(255, 255, 255, 0.05); border-radius: 3px; }
+        .activity-list::-webkit-scrollbar-thumb { background: var(--primary); border-radius: 3px; }
+        
+        .activity-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 0.75rem;
+            border-radius: 8px;
+            margin-bottom: 0.5rem;
+            background: rgba(255, 255, 255, 0.05);
+            transition: background 0.2s ease;
+        }
+        
+        .activity-item:hover { background: rgba(255, 255, 255, 0.1); }
+        
+        .activity-icon {
+            width: 36px;
+            height: 36px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.9rem;
+            color: white;
+        }
+        
+        .activity-icon.email { background: var(--gradient-gmail); }
+        .activity-icon.document { background: var(--gradient-docs); }
+        .activity-icon.sheet { background: var(--gradient-sheets); }
+        .activity-icon.calendar { background: var(--gradient-calendar); }
+        .activity-icon.drive { background: var(--gradient-drive); }
+        .activity-icon.ai_command { background: var(--gradient-1); }
+        .activity-icon.generated_doc { background: var(--gradient-2); }
+        
+        .activity-details { flex: 1; }
+        
+        .activity-title {
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: var(--text);
+        }
+        
+        .activity-details-text {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+        }
+        
+        .activity-time {
+            font-size: 0.7rem;
+            color: var(--text-muted);
+            white-space: nowrap;
+        }
+        
+        .activity-status {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+        }
+        
+        .activity-status.success { background: var(--secondary); }
+        .activity-status.error { background: var(--accent); }
+        
+        .activity-empty {
+            text-align: center;
+            padding: 2rem;
+            color: var(--text-muted);
+        }
+
+        /* Toast Notifications */
+        .toast-container {
+            position: fixed;
+            top: 100px;
+            right: 2rem;
+            z-index: 2000;
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .toast {
+            background: var(--card-bg);
+            border-radius: 10px;
+            padding: 1rem 1.5rem;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            animation: slideIn 0.3s ease;
+            max-width: 350px;
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateX(100px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        .toast.success { border-left: 4px solid #34a853; }
+        .toast.error { border-left: 4px solid #ea4335; }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-content { flex-direction: column; gap: 1rem; }
+            .nav-links { flex-wrap: wrap; justify-content: center; }
+            .ai-input-wrapper { flex-direction: column; }
+            .ai-input, .ai-submit { width: 100%; justify-content: center; }
+            .stats-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-animation"></div>
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-content">
+            <div class="nav-logo">
+                <div class="nav-logo-icon">
+                    <i class="fab fa-google"></i>
+                </div>
+                <span>Workspace</span>
+            </div>
+            <div class="nav-links">
+                <a href="index.html" class="nav-link active"><i class="fas fa-home"></i> Dashboard</a>
+                <a href="generator.html" class="nav-link"><i class="fas fa-file-code"></i> Generator</a>
+                <a href="services.html" class="nav-link"><i class="fas fa-th"></i> Services</a>
+            </div>
+            <div class="status-badge">
+                <span class="status-dot"></span>
+                <span>API Connected</span>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+        <!-- Stats Section -->
+        <section style="margin-top: 1rem;">
+            <div class="stats-grid" id="statsGrid">
+                <div class="stat-card">
+                    <div class="stat-icon" style="background: var(--gradient-gmail);">
+                        <i class="fas fa-envelope"></i>
+                    </div>
+                    <div class="stat-info">
+                        <div class="stat-value" id="statEmails">0</div>
+                        <div class="stat-label">Emails</div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon" style="background: var(--gradient-docs);">
+                        <i class="fas fa-file-alt"></i>
+                    </div>
+                    <div class="stat-info">
+                        <div class="stat-value" id="statDocs">0</div>
+                        <div class="stat-label">Documents</div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon" style="background: var(--gradient-sheets);">
+                        <i class="fas fa-table"></i>
+                    </div>
+                    <div class="stat-info">
+                        <div class="stat-value" id="statSheets">0</div>
+                        <div class="stat-label">Sheets</div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon" style="background: var(--gradient-calendar);">
+                        <i class="fas fa-calendar-check"></i>
+                    </div>
+                    <div class="stat-info">
+                        <div class="stat-value" id="statEvents">0</div>
+                        <div class="stat-label">Events</div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon" style="background: var(--gradient-1);">
+                        <i class="fas fa-robot"></i>
+                    </div>
+                    <div class="stat-info">
+                        <div class="stat-value" id="statAICommands">0</div>
+                        <div class="stat-label">AI Commands</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- AI Assistant -->
+        <section>
+            <h2 class="section-title">
+                <i class="fas fa-robot"></i>
+                AI Assistant
+            </h2>
+            <div class="ai-section">
+                <div class="ai-input-wrapper">
+                    <div class="ai-icon">
+                        <i class="fas fa-magic"></i>
+                    </div>
+                    <input 
+                        type="text" 
+                        class="ai-input" 
+                        id="aiCommand" 
+                        placeholder="Type a command... (e.g., 'Send email to john@example.com about AI project')"
+                    >
+                    <button class="ai-submit" id="aiSubmit">
+                        <i class="fas fa-paper-plane"></i>
+                        Send
+                    </button>
+                </div>
+                <div class="quick-actions">
+                    <button class="quick-action-btn" onclick="setCommand('create a doc about Machine Learning')">
+                        <i class="fas fa-file-alt"></i> Create Doc
+                    </button>
+                    <button class="quick-action-btn" onclick="setCommand('create a sheet for Expenses')">
+                        <i class="fas fa-table"></i> Create Sheet
+                    </button>
+                    <button class="quick-action-btn" onclick="setCommand('schedule a team meeting')">
+                        <i class="fas fa-calendar"></i> Schedule Event
+                    </button>
+                    <button class="quick-action-btn" onclick="location.href='services.html'">
+                        <i class="fas fa-envelope"></i> Send Email
+                    </button>
+                </div>
+                
+                <div class="loading" id="loading">
+                    <div class="spinner"></div>
+                    <span>Processing your request...</span>
+                </div>
+
+                <div class="results-container" id="resultsContainer">
+                    <div class="result-card">
+                        <div class="result-header">
+                            <div class="result-icon" id="resultIcon">
+                                <i class="fas fa-check"></i>
+                            </div>
+                            <div class="result-title" id="resultTitle">Success</div>
+                        </div>
+                        <div class="result-body" id="resultBody"></div>
+                        <a href="#" class="result-link" id="resultLink" target="_blank" style="display: none;">
+                            <i class="fas fa-external-link-alt"></i>
+                            <span>Open in Google</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Activity History -->
+        <section>
+            <div class="activity-container">
+                <div class="activity-header">
+                    <h3><i class="fas fa-history"></i> Recent Activities</h3>
+                    <button class="quick-action-btn" id="clearActivitiesBtn">
+                        <i class="fas fa-trash-alt"></i> Clear
+                    </button>
+                </div>
+                <div class="activity-list" id="activityList">
+                    <div class="activity-empty">
+                        <i class="fas fa-inbox"></i>
+                        <p>No activities yet. Start using the dashboard!</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        const API_BASE = '/api';
+
+        // Load Stats
+        async function loadStats() {
+            try {
+                const response = await fetch(`${API_BASE}/stats`);
+                const data = await response.json();
+                if (data.success) {
+                    const stats = data.stats;
+                    document.getElementById('statEmails').textContent = stats.emails || 0;
+                    document.getElementById('statDocs').textContent = stats.documents || 0;
+                    document.getElementById('statSheets').textContent = stats.sheets || 0;
+                    document.getElementById('statEvents').textContent = stats.calendar || 0;
+                    document.getElementById('statAICommands').textContent = stats.ai_commands || 0;
+                }
+            } catch (error) {
+                console.error('Error loading stats:', error);
+            }
+        }
+
+        // Load Activities
+        async function loadActivities() {
+            try {
+                const response = await fetch(`${API_BASE}/activities?limit=20`);
+                const data = await response.json();
+                const activityList = document.getElementById('activityList');
+                
+                if (data.success && data.activities.length > 0) {
+                    activityList.innerHTML = data.activities.map(activity => {
+                        const iconClass = getActivityIcon(activity.type);
+                        const timeAgo = getTimeAgo(activity.timestamp);
+                        return `
+                            <div class="activity-item">
+                                <div class="activity-icon ${activity.type}">
+                                    <i class="fas fa-${iconClass}"></i>
+                                </div>
+                                <div class="activity-details">
+                                    <div class="activity-title">${activity.title}</div>
+                                    <div class="activity-details-text">${activity.details || ''}</div>
+                                </div>
+                                <div class="activity-time">${timeAgo}</div>
+                                <div class="activity-status ${activity.status}"></div>
+                            </div>
+                        `;
+                    }).join('');
+                } else {
+                    activityList.innerHTML = `
+                        <div class="activity-empty">
+                            <i class="fas fa-inbox"></i>
+                            <p>No activities yet. Start using the dashboard!</p>
+                        </div>
+                    `;
+                }
+            } catch (error) {
+                console.error('Error loading activities:', error);
+            }
+        }
+
+        function getActivityIcon(type) {
+            const icons = {
+                'email': 'envelope', 'document': 'file-alt', 'sheet': 'table',
+                'calendar': 'calendar', 'drive': 'cloud', 'ai_command': 'robot', 'generated_doc': 'file-code'
+            };
+            return icons[type] || 'circle';
+        }
+
+        function getTimeAgo(timestamp) {
+            const now = new Date();
+            const time = new Date(timestamp);
+            const diff = Math.floor((now - time) / 1000);
+            if (diff < 60) return 'Just now';
+            if (diff < 3600) return `${Math.floor(diff / 60)}m ago`;
+            if (diff < 86400) return `${Math.floor(diff / 3600)}h ago`;
+            return `${Math.floor(diff / 86400)}d ago`;
+        }
+
+        // Clear Activities
+        async function clearActivities() {
+            if (!confirm('Clear all activity history?')) return;
+            try {
+                const response = await fetch(`${API_BASE}/clear-activities`, { method: 'POST' });
+                const data = await response.json();
+                if (data.success) {
+                    showToast('Activity history cleared', 'success');
+                    loadActivities();
+                    loadStats();
+                }
+            } catch (error) {
+                showToast('Failed to clear activities', 'error');
+            }
+        }
+
+        // Toast
+        function showToast(message, type = 'success') {
+            const container = document.getElementById('toastContainer');
+            const toast = document.createElement('div');
+            toast.className = `toast ${type}`;
+            toast.innerHTML = `<i class="fas fa-${type === 'success' ? 'check-circle' : 'exclamation-circle'}"></i><span>${message}</span>`;
+            container.appendChild(toast);
+            setTimeout(() => toast.remove(), 5000);
+        }
+
+        function setCommand(cmd) {
+            document.getElementById('aiCommand').value = cmd;
+        }
+
+        function setLoading(loading) {
+            document.getElementById('loading').classList.toggle('active', loading);
+            document.getElementById('aiSubmit').disabled = loading;
+        }
+
+        function showResult(result) {
+            const container = document.getElementById('resultsContainer');
+            const icon = document.getElementById('resultIcon');
+            const title = document.getElementById('resultTitle');
+            const body = document.getElementById('resultBody');
+            const link = document.getElementById('resultLink');
+            
+            container.classList.add('active');
+            
+            if (result.status === 'success') {
+                icon.className = 'result-icon success';
+                icon.innerHTML = '<i class="fas fa-check"></i>';
+                title.textContent = 'Success!';
+                body.textContent = result.message || 'Operation completed successfully';
+                if (result.web_link) {
+                    link.href = result.web_link;
+                    link.style.display = 'inline-flex';
+                } else {
+                    link.style.display = 'none';
+                }
+            } else {
+                icon.className = 'result-icon error';
+                icon.innerHTML = '<i class="fas fa-times"></i>';
+                title.textContent = 'Error';
+                body.textContent = result.message || 'An error occurred';
+                link.style.display = 'none';
+            }
+        }
+
+        // Process AI Command
+        async function processAICommand() {
+            const command = document.getElementById('aiCommand').value.trim();
+            if (!command) return;
+
+            setLoading(true);
+            document.getElementById('resultsContainer').classList.remove('active');
+
+            try {
+                const response = await fetch(`${API_BASE}/ai-command`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ command })
+                });
+
+                const data = await response.json();
+
+                if (data.results && data.results.length > 0) {
+                    const result = data.results[0].result;
+                    showResult(result);
+                    showToast('Command executed successfully!', 'success');
+                    loadStats();
+                    loadActivities();
+                } else if (data.error) {
+                    showResult({ status: 'error', message: data.error });
+                    showToast(data.error, 'error');
+                }
+            } catch (error) {
+                showResult({ status: 'error', message: error.message });
+                showToast('Failed to process command', 'error');
+            } finally {
+                setLoading(false);
+            }
+        }
+
+        // Event Listeners
+        document.getElementById('aiSubmit').addEventListener('click', processAICommand);
+        document.getElementById('aiCommand').addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') processAICommand();
+        });
+        document.getElementById('clearActivitiesBtn').addEventListener('click', clearActivities);
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            loadStats();
+            loadActivities();
+        });
+
+        // Auto-refresh
+        setInterval(() => {
+            loadStats();
+            loadActivities();
+        }, 30000);
+    </script>
+</body>
+</html>
